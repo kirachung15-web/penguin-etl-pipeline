@@ -1,0 +1,42 @@
+{
+    "original_rows": 344,
+    "cleaned_rows": 342,
+    "rows_removed": 2,
+    "missing_values_before": {
+        "species": 0,
+        "island": 0,
+        "bill_length_mm": 2,
+        "bill_depth_mm": 2,
+        "flipper_length_mm": 2,
+        "body_mass_g": 2,
+        "sex": 11,
+        "year": 0
+    },
+    "missing_values_after": {
+        "species": 0,
+        "island": 0,
+        "bill_length_mm": 0,
+        "bill_depth_mm": 0,
+        "flipper_length_mm": 0,
+        "body_mass_g": 0,
+        "sex": 0,
+        "year": 0,
+        "body_mass_kg": 0
+    },
+    "columns": [
+        "species",
+        "island",
+        "bill_length_mm",
+        "bill_depth_mm",
+        "flipper_length_mm",
+        "body_mass_g",
+        "sex",
+        "year",
+        "body_mass_kg"
+    ],
+    "species_counts": {
+        "Adelie": 151,
+        "Gentoo": 123,
+        "Chinstrap": 68
+    }
+}
