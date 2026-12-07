@@ -210,3 +210,19 @@ The sample dataset, Python source code, dependency list, automated tests, and Do
 Another user can build the Docker image and execute the pipeline using the instructions above without requiring the original development environment.
 
 The Docker volume mount ensures that generated output files remain accessible on the host computer after the container finishes running.
+
+## 12. Running Automated Tests Inside Docker
+
+After building the image, run all five automated tests inside Docker:
+
+`docker run --rm --entrypoint python penguin-etl-pipeline -m pytest tests/ -v`
+
+The tests verify extraction, transformation, missing data handling, loading, and complete pipeline execution.
+
+## 13. Data and Code Credits
+
+- Dataset: Palmer Penguins dataset.
+- Research citation: Gorman, K. B., Williams, T. D., and Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins. PLOS ONE, 9(3), e90081.
+- Pipeline code and automated tests: Developed for Data Project 1.
+- Dependencies: pandas and pytest.
+
