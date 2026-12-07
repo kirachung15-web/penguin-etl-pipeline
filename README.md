@@ -70,6 +70,8 @@ penguin-etl-pipeline/
 │
 ├── tests/
 │   └── test_pipeline.py
+├── assets/
+│   └── architecture.svg
 │
 ├── output/
 │   ├── cleaned_penguins.csv
@@ -81,7 +83,13 @@ penguin-etl-pipeline/
 └── .dockerignore
 ```
 
-## 5. Requirements
+## 5. Architecture Diagram
+
+The diagram below shows the CSV input, the three ETL stages inside the Docker container, and the host-mounted output directory that preserves the generated files after the container exits.
+
+![Palmer Penguins ETL architecture](assets/architecture.svg)
+
+## 6. Requirements
 
 To run the project, you need:
 
@@ -91,7 +99,7 @@ To run the project, you need:
 
 Docker handles the Python environment and project dependencies when running the container.
 
-## 6. Running the Pipeline with Docker
+## 7. Running the Pipeline with Docker
 
 ### Step 1: Open the project directory
 
@@ -138,7 +146,7 @@ The expected files are:
 - `cleaned_penguins.csv`
 - `pipeline_summary.json`
 
-## 7. Running the Pipeline Without Docker
+## 8. Running the Pipeline Without Docker
 
 The pipeline can also be run locally using Python.
 
@@ -156,9 +164,9 @@ python src/pipeline.py
 
 The generated files will be saved in the `output/` directory.
 
-## 8. Running Automated Tests
+## 9. Running Automated Tests
 
-The project includes automated tests using pytest to verify the pipeline outputs.
+The project includes five automated tests using pytest to verify the pipeline outputs and a key transformation.
 
 Install dependencies if they are not already installed:
 
@@ -178,10 +186,11 @@ The tests verify:
 2. The JSON summary report is successfully generated.
 3. The cleaned dataset contains no missing values.
 4. The original and cleaned row counts match the expected results.
+5. A sample body mass of 4,500 grams is correctly converted to 4.5 kilograms.
 
-All four tests passed during project verification.
+Run the test command above to verify all five tests in your environment.
 
-## 9. Expected Results
+## 10. Expected Results
 
 A successful pipeline execution should:
 
@@ -192,7 +201,7 @@ A successful pipeline execution should:
 - Save both output files in the local `output/` directory.
 - Complete execution successfully inside Docker.
 
-## 10. Reproducibility
+## 11. Reproducibility
 
 This project is designed to be reproducible.
 
