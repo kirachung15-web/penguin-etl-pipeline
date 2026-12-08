@@ -2,6 +2,7 @@
 import pandas as pd
 import json
 import logging
+import time
 from pathlib import Path
 
 # Set up project directories
@@ -105,16 +106,24 @@ def load_data(df, summary):
 def run_pipeline():
     """Execute the complete ETL pipeline."""
 
+    start_time = time.perf_counter()
+
     logging.info("Starting penguin ETL pipeline.")
 
     data = extract_data()
-
     cleaned_data, summary = transform_data(data)
-
     load_data(cleaned_data, summary)
 
-    logging.info("ETL pipeline completed successfully!")
+    elapsed_time = time.perf_counter() - start_time
 
+    logging.info("===== PIPELINE RUN METRICS =====")
+    logging.info(f"Records read: {len(data)}")
+    logging.info(f"Records rejected: {len(data) - len(cleaned_data)}")
+    logging.info(f"Records written: {len(cleaned_data)}")
+    logging.info(f"Elapsed time: {elapsed_time:.4f} seconds")
+    logging.info("================================")
+
+    logging.info("ETL pipeline completed successfully!")
 
 if __name__ == "__main__":
     run_pipeline()

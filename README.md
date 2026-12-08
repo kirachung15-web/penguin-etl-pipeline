@@ -226,3 +226,18 @@ The tests verify extraction, transformation, missing data handling, loading, and
 - Pipeline code and automated tests: Developed for Data Project 1.
 - Dependencies: pandas and pytest.
 
+
+## Extra Credit: Pipeline Run Metrics
+
+The pipeline automatically reports the number of records read,
+rejected, and written, along with elapsed execution time.
+
+Example successful Docker execution:
+
+- Records read: 344
+- Records rejected: 2
+- Records written: 342
+- Elapsed time: 0.0134 seconds
+
+Execution time may vary depending on the machine.
+
