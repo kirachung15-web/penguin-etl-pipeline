@@ -241,3 +241,25 @@ Example successful Docker execution:
 
 Execution time may vary depending on the machine.
 
+
+## Extra Credit: GitHub Container Registry
+
+The Docker image is publicly available with version tag v1.0.0.
+It supports both linux/amd64 and linux/arm64 architectures.
+
+Pull the image:
+
+```bash
+docker pull ghcr.io/kirachung15-web/penguin-etl-pipeline:v1.0.0
+```
+
+Run the image:
+
+```bash
+mkdir -p output
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/kirachung15-web/penguin-etl-pipeline:v1.0.0
+```
+
+No authentication is required. The cleaned CSV and JSON summary
+are saved in the output directory.
+
