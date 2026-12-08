@@ -263,3 +263,19 @@ docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/kirachung15-web/penguin-e
 No authentication is required. The cleaned CSV and JSON summary
 are saved in the output directory.
 
+
+## Extra Credit: AWS EC2 Execution
+
+The published Docker image v1.0.0 was successfully
+downloaded and executed on an AWS EC2 instance
+running Amazon Linux 2023.
+
+Results:
+- Records read: 344
+- Records rejected: 2
+- Records written: 342
+- Elapsed time: 0.0161 seconds
+
+Both cleaned_penguins.csv and pipeline_summary.json
+were successfully generated on the cloud instance.
+
